@@ -6,6 +6,9 @@ function button(x,y,w,h,title,action,bg='#203b5a',fg=white,size=16){
 }
 function scoreboard(){
  box(18,564,520,169,'#102946',15)
+ box(447,575,80,147,'#091f39',9)
+ path([[32,610],[524,610]],'#365571',1)
+ path([[32,666],[524,666]],'#365571',1)
  const done=['end','final'].includes(phase)
  const end=history.length+(done?0:1)
  label('END  '+end+(end<=4?' / 4':'  EXTRA'),39,592,21,mint)
@@ -18,6 +21,7 @@ function scoreboard(){
  label('TOTAL',487,592,14,soft,'center')
  for(let i=0;i<2;i++){
   const y=638+i*56
+  box(25,y-17,4,34,colors[i],2)
   granite(rock(i,53,y),.87)
   label(names[i].toUpperCase(),83,y-6,20,colors[i], 'left',900,true)
   label(i?(clubLevel?'CPU • CLUB':'CPU • EXPERT'):'YOU',83,y+13,11,soft)
@@ -110,13 +114,19 @@ function drawGuide(){
 
  path(line,'#092a5070',6)
  c.setLineDash([10,9]);path(line,'#ffffff',3);c.setLineDash([])
- disk(end.x,end.y,22,'#72ffcd60',navy,3)
+ const accent=foul?'#ff8787':mint
+ disk(x,y,22,foul?'#ff878760':'#72ffcd60',navy,3)
+ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const tick=[[x+dx*19,y+dy*19],[x+dx*29,y+dy*29]]
+  path(tick,navy,5)
+  path(tick,accent,2)
+ }
  disk(end.x,end.y,17,null,white,2)
  disk(end.x,end.y,4,navy)
  granite(deliver(0,plan))
  const type=foul?'PROTECTED':contact?(plan.weight>1100?'TAKE-OUT':'TAP'):y<118||y>528?'WIDE':end.x>1123?'LONG':end.x<426?'SHORT':distance(end)<=228?'DRAW':'GUARD'
  box(34,151,166,38,navy,8)
- label(type,117,171,17,foul?'#ff8787':mint,'center')
+ label(type,117,171,17,accent,'center')
 }
 function brushTrail(t){
  if(trail.length<2)return
